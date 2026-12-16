@@ -53,7 +53,11 @@ export function findCompetitor(competitors: Competitor[], query: string): Compet
   const trimmed = query.trim().toLowerCase();
   if (!trimmed) return undefined;
   const domain = isDomainLike(trimmed) ? normalizeDomain(trimmed) : "";
-  return competitors.find((competitor) => competitor.canonicalDomain === domain || competitor.name.toLowerCase() === trimmed || competitor.name.toLowerCase().includes(trimmed));
+  return (
+    (domain !== "" ? competitors.find((competitor) => competitor.canonicalDomain === domain) : undefined) ??
+    competitors.find((competitor) => competitor.name.toLowerCase() === trimmed) ??
+    competitors.find((competitor) => competitor.name.toLowerCase().includes(trimmed))
+  );
 }
 
 function renderMissingCompetitor(query: string): SlackControlResponse {
